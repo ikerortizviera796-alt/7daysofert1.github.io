@@ -1,0 +1,781 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="https://d16ilfvy4mv02r.cloudfront.net/workspaces/tw3zDlEfLfGSARkG8TBClX6mjrqJkCsw/8f646e78-6b3f-40a1-bf2d-356ec7692a77/files/">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>7DaysOfErt.onion — [ACCESS GRANTED]</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #0d0d0d;
+      --card: #111;
+      --green: #00ff41;
+      --green2: #00cc33;
+      --dim: #003b0f;
+      --red: #ff2222;
+      --yellow: #ffcc00;
+      --cyan: #00ffff;
+      --muted: #447744;
+      --border: #1a3a1a;
+      --mono: 'Share Tech Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--green);
+      font-family: var(--mono);
+      line-height: 1.5;
+      cursor: crosshair;
+      overflow-x: hidden;
+    }
+
+    /* SCANLINES */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 9999;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.07) 2px,
+        rgba(0,0,0,0.07) 4px
+      );
+      pointer-events: none;
+    }
+
+    /* CRT VIGNETTE */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 9998;
+      background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.7) 100%);
+      pointer-events: none;
+    }
+
+    /* ── FLOATING PARTICLES ── */
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .particle {
+      position: absolute;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--green2);
+      opacity: 0;
+      animation: matrixfall linear infinite;
+    }
+    @keyframes matrixfall {
+      0%   { transform: translateY(-20px); opacity: 0; }
+      5%   { opacity: 0.4; }
+      95%  { opacity: 0.4; }
+      100% { transform: translateY(105vh); opacity: 0; }
+    }
+
+    /* ── GLITCH TEXT ── */
+    .glitch {
+      position: relative;
+      animation: glitch-skew 4s infinite linear alternate-reverse;
+    }
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute; top: 0; left: 0;
+      width: 100%;
+    }
+    .glitch::before {
+      color: var(--red);
+      animation: glitch-anim 3s infinite linear alternate-reverse;
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+      transform: translateX(-2px);
+    }
+    .glitch::after {
+      color: var(--cyan);
+      animation: glitch-anim2 2s infinite linear alternate-reverse;
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+      transform: translateX(2px);
+    }
+    @keyframes glitch-anim  { 0%{transform:translateX(-2px) skewX(0)} 50%{transform:translateX(2px) skewX(-1deg)} 100%{transform:translateX(-2px)} }
+    @keyframes glitch-anim2 { 0%{transform:translateX(2px)}  50%{transform:translateX(-2px) skewX(1deg)}  100%{transform:translateX(2px)} }
+    @keyframes glitch-skew  { 0%{transform:skewX(0)} 90%{transform:skewX(0)} 95%{transform:skewX(-2deg)} 100%{transform:skewX(0)} }
+
+    /* ── BLINK ── */
+    .blink { animation: blink 1s step-end infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ── FLICKER ── */
+    @keyframes flicker {
+      0%,19%,21%,23%,25%,54%,56%,100% { opacity:1; }
+      20%,22%,24%,55% { opacity:0.4; }
+    }
+
+    /* ── TOP BAR (fake browser) ── */
+    .topbar {
+      position: fixed; top: 0; width: 100%; z-index: 500;
+      background: #111; border-bottom: 1px solid var(--border);
+      padding: 6px 14px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.75rem;
+    }
+    .tb-dots span {
+      display: inline-block; width: 10px; height: 10px;
+      border-radius: 50%; margin-right: 4px;
+    }
+    .tb-dots .r{background:#ff5f57;} .tb-dots .y{background:#febc2e;} .tb-dots .g{background:#28c840;}
+    .url-bar {
+      flex: 1; background: #0a0a0a; border: 1px solid var(--border);
+      border-radius: 3px; padding: 3px 10px;
+      color: var(--green); font-size: 0.72rem; font-family: var(--mono);
+      animation: flicker 8s infinite;
+    }
+    .tb-warn { color: var(--red); font-size: 0.7rem; animation: blink 1.5s step-end infinite; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 34px; width: 100%; z-index: 400;
+      background: rgba(0,0,0,0.95);
+      border-bottom: 1px solid var(--dim);
+      display: flex; align-items: center; gap: 1rem;
+      padding: 6px 16px; flex-wrap: wrap;
+      font-size: 0.78rem;
+    }
+    .logo { color: var(--green); font-weight: 700; font-size: 0.9rem; animation: flicker 6s infinite; }
+    nav a { color: var(--muted); text-decoration: none; cursor: pointer; transition: color 0.2s; }
+    nav a:hover { color: var(--green); text-shadow: 0 0 8px var(--green); }
+    nav .sep { color: var(--dim); }
+
+    /* ── BOARD ── */
+    .board {
+      position: relative; z-index: 1;
+      max-width: 980px; margin: 0 auto;
+      padding: 90px 1.2rem 60px;
+    }
+
+    /* SECTION REVEAL */
+    .fsec {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.5s, transform 0.5s;
+      margin-bottom: 2.5rem;
+    }
+    .fsec.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── POST WRAPPER ── */
+    .post-wrap {
+      background: #0d0d0d;
+      border: 1px solid var(--border);
+      border-radius: 0;
+      padding: 1rem;
+      box-shadow: 0 0 20px rgba(0,255,65,0.05);
+    }
+
+    /* ── BOARD HEADER ── */
+    .bh {
+      font-size: 0.78rem; color: var(--green2);
+      margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px dashed var(--dim); padding-bottom: 0.5rem;
+    }
+    .bh .postnum { color: var(--muted); }
+    .bh .tag-warn { color: var(--red); animation: blink 2s step-end infinite; }
+
+    /* SECTION TITLE */
+    .stitle { font-size: 1.3rem; color: var(--green); margin-bottom: 0.2rem; }
+    .ssub   { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.8rem; }
+
+    /* GREENTEXT */
+    .gt { color: var(--green2); font-size: 0.8rem; margin: 1px 0; }
+    .gt::before { content: "> "; }
+    .rt { color: var(--red); font-size: 0.8rem; }
+
+    /* ── ASCII BOX ── */
+    .ascii-box {
+      border: 1px solid var(--dim);
+      padding: 0.8rem 1rem;
+      margin: 0.8rem 0;
+      font-size: 0.78rem;
+      background: #0a0a0a;
+      white-space: pre;
+      color: var(--green2);
+      overflow-x: auto;
+      line-height: 1.3;
+    }
+
+    /* ── TROLL / RAGE FACE ── */
+    .face-box {
+      display: inline-block;
+      font-size: 0.65rem;
+      line-height: 1.2;
+      color: var(--green2);
+      white-space: pre;
+      vertical-align: top;
+    }
+
+    /* ── FLOAT GRID ── */
+    .float-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 0.9rem; margin-top: 1rem; }
+    .fcard {
+      background: #111; border: 1px solid var(--dim);
+      padding: 1rem;
+      animation: floatbob ease-in-out infinite;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .fcard:nth-child(1){animation-duration:4.2s;animation-delay:0s}
+    .fcard:nth-child(2){animation-duration:3.8s;animation-delay:0.4s}
+    .fcard:nth-child(3){animation-duration:4.5s;animation-delay:0.2s}
+    .fcard:nth-child(4){animation-duration:3.9s;animation-delay:0.7s}
+    @keyframes floatbob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+    .fcard:hover { border-color: var(--green); box-shadow: 0 0 14px rgba(0,255,65,0.2); transform:translateY(-9px)!important; }
+    .fcard-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .fcard h3   { font-size: 0.85rem; color: var(--green); margin-bottom: 0.3rem; }
+    .fcard p    { font-size: 0.76rem; color: var(--muted); line-height: 1.5; }
+    .skill-bar  { background: var(--dim); height: 5px; margin-top: 0.7rem; }
+    .skill-fill { height: 100%; background: var(--green2); width: 0; transition: width 1.2s ease 0.3s; }
+    .skill-label{ display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+
+    /* INFO BOX */
+    .info-float {
+      background: #111; border: 1px solid var(--dim);
+      padding: 1.2rem;
+      animation: floatbob 4.3s ease-in-out infinite;
+    }
+    .info-float:hover { border-color: var(--green); box-shadow: 0 0 14px rgba(0,255,65,0.15); }
+    .info-float h3 { font-size: 0.95rem; color: var(--green); margin-bottom: 0.5rem; }
+    .info-float p  { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.7rem; }
+    .info-float ul { list-style: none; }
+    .info-float ul li { font-size: 0.78rem; color: var(--green2); margin: 2px 0; }
+    .info-float ul li::before { content: ">> "; color: var(--muted); }
+
+    /* TWO COL */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+    @media(max-width:580px){.two-col{grid-template-columns:1fr}}
+
+    /* ── PORTFOLIO ── */
+    .port-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 0.9rem; margin-top:1rem; }
+    .pcard {
+      background: #111; border: 1px solid var(--dim); padding: 1.1rem;
+      animation: floatbob ease-in-out infinite;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .pcard:nth-child(1){animation-duration:4.0s;animation-delay:0.1s}
+    .pcard:nth-child(2){animation-duration:4.4s;animation-delay:0.5s}
+    .pcard:nth-child(3){animation-duration:3.7s;animation-delay:0.3s}
+    .pcard:hover { border-color: var(--cyan); box-shadow: 0 0 14px rgba(0,255,255,0.15); transform:translateY(-9px)!important; }
+    .p-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.7rem; }
+    .p-icon   { font-size: 1.8rem; }
+    .p-header h3 { font-size: 0.9rem; color: var(--cyan); }
+    .p-type {
+      font-size: 0.65rem; background: #0a1a1a; border: 1px solid var(--cyan);
+      color: var(--cyan); padding: 1px 6px; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .p-desc { font-size: 0.77rem; color: var(--muted); margin-bottom: 0.7rem; line-height: 1.5; }
+    .p-tags  { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .ptag { background: #0d0d0d; border: 1px solid var(--dim); color: var(--green2); font-size: 0.7rem; padding: 2px 7px; }
+
+    /* ── SERVICES ── */
+    .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 0.9rem; margin-top:1rem; }
+    .scard {
+      background: #111; border: 1px solid var(--dim);
+      padding: 1.1rem; text-align: center;
+      cursor: pointer;
+      animation: floatbob ease-in-out infinite;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .scard:nth-child(1){animation-duration:4.1s;animation-delay:0s}
+    .scard:nth-child(2){animation-duration:3.8s;animation-delay:0.3s}
+    .scard:nth-child(3){animation-duration:4.3s;animation-delay:0.6s}
+    .scard:nth-child(4){animation-duration:3.9s;animation-delay:0.2s}
+    .scard:nth-child(5){animation-duration:4.2s;animation-delay:0.5s}
+    .scard:nth-child(6){animation-duration:3.7s;animation-delay:0.4s}
+    .scard:hover { border-color: var(--yellow); box-shadow: 0 0 14px rgba(255,204,0,0.15); transform:translateY(-9px)!important; }
+    .scard .s-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .scard h3      { font-size: 0.83rem; color: var(--green); margin-bottom: 0.3rem; }
+    .scard .desc   { font-size: 0.73rem; color: var(--muted); }
+    .price-reveal  {
+      font-size: 1.3rem; font-weight: 700; color: var(--yellow); font-family: var(--mono);
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s, opacity 0.4s; opacity: 0; margin-top: 0.4rem;
+    }
+    .price-note {
+      font-size: 0.68rem; color: var(--muted);
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s, opacity 0.4s; opacity: 0;
+    }
+    .scard.open .price-reveal { max-height: 50px; opacity: 1; }
+    .scard.open .price-note   { max-height: 30px; opacity: 1; }
+    .click-hint { font-size: 0.65rem; color: var(--dim); margin-top: 0.5rem; }
+
+    /* ── HERO ── */
+    #hero-sec {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+    }
+    .hero-card {
+      background: #0d0d0d; border: 1px solid var(--border);
+      padding: 2rem; max-width: 600px; width: 100%;
+      box-shadow: 0 0 40px rgba(0,255,65,0.08);
+      animation: floatbob 5s ease-in-out infinite;
+    }
+    .hero-h1 { font-size: 2.5rem; color: var(--green); margin-bottom: 0.2rem; }
+    .hero-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .hero-btns { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      font-family: var(--mono); font-size: 0.8rem;
+      padding: 7px 18px; border: 1px solid; cursor: pointer; background: transparent;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .btn-g { color: var(--green); border-color: var(--green); }
+    .btn-g:hover { background: var(--green); color: #000; box-shadow: 0 0 12px rgba(0,255,65,0.4); }
+    .btn-r { color: var(--red); border-color: var(--red); }
+    .btn-r:hover { background: var(--red); color: #fff; box-shadow: 0 0 12px rgba(255,34,34,0.4); }
+    .hero-stats { display: flex; gap: 2.5rem; justify-content: center; margin-top: 1.2rem; flex-wrap: wrap; }
+    .stat-num   { font-size: 1.5rem; color: var(--yellow); }
+    .stat-label { font-size: 0.7rem; color: var(--muted); }
+
+    /* ── WARNING BANNER ── */
+    .warn-bar {
+      background: #1a0000; border: 1px solid var(--red);
+      color: var(--red); font-size: 0.72rem;
+      padding: 5px 12px; margin-bottom: 1rem;
+      animation: blink 3s step-end infinite;
+    }
+
+    /* ── CONTACT ── */
+    .contact-cards { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem; }
+    .ccard {
+      background: #111; border: 1px solid var(--dim);
+      padding: 0.9rem 1.5rem; text-decoration: none;
+      color: var(--green); font-family: var(--mono); font-size: 0.8rem;
+      animation: floatbob ease-in-out infinite;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .ccard:nth-child(1){animation-duration:4.0s;}
+    .ccard:nth-child(2){animation-duration:4.4s;animation-delay:0.4s;}
+    .ccard:hover { border-color: var(--green); box-shadow: 0 0 14px rgba(0,255,65,0.2); transform:translateY(-6px)!important; }
+    .ccard .c-icon { font-size: 1.5rem; display: block; margin-bottom: 0.3rem; }
+
+    /* ── FOOTER ── */
+    footer { text-align: center; padding: 1.5rem; font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--dim); position: relative; z-index: 1; }
+    footer span { color: var(--green); }
+
+    .divider { border: none; border-top: 1px dashed var(--dim); margin: 0; position: relative; z-index: 1; }
+
+    /* ── TYPING CURSOR ── */
+    .cursor::after { content: '█'; animation: blink 1s step-end infinite; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<!-- FAKE BROWSER BAR -->
+<div class="topbar">
+  <div class="tb-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+  <div class="url-bar">tor://7daysofert.onion/index.html — [ENCRYPTED] — v3 Hidden Service</div>
+  <div class="tb-warn">⚠ ANON</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">[7DaysOfErt@dev ~]$</span>
+  <span class="sep">::</span>
+  <a onclick="document.getElementById('prog-sec').scrollIntoView({behavior:'smooth'})">/prog/</a>
+  <span class="sep">|</span>
+  <a onclick="document.getElementById('anim-sec').scrollIntoView({behavior:'smooth'})">/anim/</a>
+  <span class="sep">|</span>
+  <a onclick="document.getElementById('build-sec').scrollIntoView({behavior:'smooth'})">/build/</a>
+  <span class="sep">|</span>
+  <a onclick="document.getElementById('port-sec').scrollIntoView({behavior:'smooth'})">/port/</a>
+  <span class="sep">|</span>
+  <a onclick="document.getElementById('serv-sec').scrollIntoView({behavior:'smooth'})">/pricing/</a>
+  <span class="sep">|</span>
+  <a onclick="document.getElementById('contact-sec').scrollIntoView({behavior:'smooth'})">/contact/</a>
+  <span class="sep blink">█</span>
+</nav>
+
+<div class="board">
+
+<!-- ═══ HERO ═══ -->
+<section id="hero-sec" class="fsec">
+  <div class="hero-card">
+    <div class="warn-bar">⚠ WARNING: YOU HAVE ENTERED A RESTRICTED ZONE — PROCEED AT YOUR OWN RISK ⚠</div>
+
+    <pre style="color:var(--green2);font-size:0.55rem;line-height:1.2;margin-bottom:1rem;">
+ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+ ░  ___  ____   __   ____  __     __  _  ░
+ ░ / _ \| ___| / /  | __ \|  |   /  \\ \\ ░
+ ░ \___/|_|   /_/   |____/|__|  /____/_/ ░
+ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+    </pre>
+
+    <div class="glitch hero-h1" data-text="> 7DaysOfErt">> 7DaysOfErt</div>
+    <div style="color:var(--red);font-size:0.78rem;margin:0.3rem 0;">[ ROBLOX DEVELOPER FOR HIRE ]</div>
+    <div class="hero-sub cursor">Scripting. Animation. Building. Will code for $$$</div>
+
+    <div class="ascii-box" style="font-size:0.6rem;margin-bottom:1rem;">
+ ░▒▓  IDENTITY VERIFIED  ▓▒░
+ USER   : 7DaysOfErt
+ STATUS : ONLINE
+ SKILL  : INTERMEDIATE
+ THREAT : ████████░░ HIGH
+ COOL   : ██████████ MAX
+    </div>
+
+    <div class="hero-btns">
+      <button onclick="document.getElementById('serv-sec').scrollIntoView({behavior:'smooth'})" class="btn btn-r">[ $ PRICING ]</button>
+      <button onclick="document.getElementById('prog-sec').scrollIntoView({behavior:'smooth'})" class="btn btn-g">[ > SKILLS ]</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">3+</div><div class="stat-label">languages</div></div>
+      <div class="stat"><div class="stat-num">$10</div><div class="stat-label">starting</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">dedication</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ PROGRAMMING ═══ -->
+<section id="prog-sec" class="fsec">
+  <div class="post-wrap">
+    <div class="bh">
+      💻 <b>/prog/</b> — Programming Skills
+      <span class="postnum">No.0001</span>
+      <span class="tag-warn">[ INTERMEDIATE CODER DETECTED ]</span>
+    </div>
+
+    <div class="two-col" style="margin-bottom:1rem;align-items:start;">
+      <div>
+        <div class="stitle glitch" data-text="&gt; Programming">&gt; Programming</div>
+        <div class="ssub">intermediate across multiple languages. main stack: roblox scripting + automation.</div>
+        <div class="gt">been coding for a while ngl</div>
+        <div class="gt">python, js, c++, luau</div>
+        <div class="gt">will write ur scripts fr</div>
+        <div class="gt">mfw someone says roblox isnt real coding</div>
+        <div class="rt">u mad bro?</div>
+      </div>
+      <div class="ascii-box" style="font-size:0.58rem;">
+  ░░░░░░░░░░░░░░░░░░
+  ░  (•_•)          ░
+  ░  &lt; ⌨️ typing... ░
+  ░   /|            ░
+  ░  / \            ░
+  ░░░░░░░░░░░░░░░░░░
+  problem?
+      </div>
+    </div>
+
+    <div class="float-grid">
+      <div class="fcard">
+        <div class="fcard-icon">🐍</div>
+        <h3>Python</h3>
+        <p>Automation, bots, data handling and general tooling. OOP + standard libs.</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="65%"></div></div>
+        <div class="skill-label"><span>intermediate</span><span>65%</span></div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon">📜</div>
+        <h3>JavaScript</h3>
+        <p>DOM logic, interactive UI and front-end scripting. Web tooling.</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="60%"></div></div>
+        <div class="skill-label"><span>intermediate</span><span>60%</span></div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon">⚙️</div>
+        <h3>C++</h3>
+        <p>Systems logic, performance code and low-level programming concepts.</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="55%"></div></div>
+        <div class="skill-label"><span>intermediate</span><span>55%</span></div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon">🟥</div>
+        <h3>Roblox Luau</h3>
+        <p>Server/client scripts, game mechanics, UI, RemoteEvents in Studio.</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="70%"></div></div>
+        <div class="skill-label"><span>intermediate</span><span>70%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ ANIMATION ═══ -->
+<section id="anim-sec" class="fsec">
+  <div class="post-wrap">
+    <div class="bh">🎬 <b>/anim/</b> — Animation <span class="postnum">No.0002</span></div>
+
+    <div class="two-col" style="align-items:start;">
+      <div>
+        <div class="stitle">&gt; Animation</div>
+        <div class="ssub">beginner animator in roblox studio. improving fast.</div>
+        <div class="gt">beginner but i will glow up</div>
+        <div class="gt">custom anims for ur roblox game</div>
+        <div class="gt">not gonna lie they look fire</div>
+        <br/>
+        <div class="info-float">
+          <h3>Character & Object Animation</h3>
+          <p>Using Roblox Studio's Animation Editor to create custom animations triggered by scripts and events.</p>
+          <ul>
+            <li>Custom walk cycles and idles</li>
+            <li>Attack & ability sequences</li>
+            <li>Object animations via triggers</li>
+            <li>AnimationTrack + Luau integration</li>
+            <li>Smooth state transitions</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ascii-box" style="font-size:0.55rem;">
+  ░░░░░░░░░░░░░░░░░░░░
+  ░                  ░
+  ░   O    &lt;-- head  ░
+  ░  /|\   &lt;-- body  ░
+  ░  / \   &lt;-- legs  ░
+  ░                  ░
+  ░  me animating    ░
+  ░  ur character    ░
+  ░░░░░░░░░░░░░░░░░░░░
+
+  ░░░░░░░░░░░░░░░░░░░░
+  ░  ___________     ░
+  ░ |  TROLLFACE |   ░
+  ░ | ( ͡° ͜ʖ ͡°) |   ░
+  ░ |  problem?  |   ░
+  ░  ‾‾‾‾‾‾‾‾‾‾‾     ░
+  ░░░░░░░░░░░░░░░░░░░░
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ BUILDING ═══ -->
+<section id="build-sec" class="fsec">
+  <div class="post-wrap">
+    <div class="bh">🏗️ <b>/build/</b> — World Building <span class="postnum">No.0003</span></div>
+
+    <div class="two-col" style="align-items:start;">
+      <div>
+        <div class="stitle">&gt; Building</div>
+        <div class="ssub">beginner builder. designing roblox worlds that are actually fun.</div>
+        <div class="gt">beginner but maps go hard</div>
+        <div class="gt">will build ur whole world</div>
+        <div class="gt">terrain? done. buildings? done.</div>
+        <br/>
+        <div class="info-float">
+          <h3>World Building & Map Design</h3>
+          <p>Designing game environments from terrain sculpting to structured map layouts players enjoy.</p>
+          <ul>
+            <li>Terrain sculpting & biome design</li>
+            <li>Asset placement & scene comp</li>
+            <li>Clear player-flow layouts</li>
+            <li>Lighting & atmosphere setup</li>
+            <li>Collab-ready Studio files</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ascii-box" style="font-size:0.55rem;">
+  ░░░░░░░░░░░░░░░░░░░░
+  ░  [##][##][##]    ░
+  ░  [##]    [##]    ░
+  ░  [##][##][##]    ░
+  ░     ||||         ░
+  ░  ___||||___      ░
+  ░ |           |    ░
+  ░ |   7DAYS   |    ░
+  ░ |  BUILDING |    ░
+  ░ |___________|    ░
+  ░░░░░░░░░░░░░░░░░░░░
+
+  ░░░░░░░░░░░░░░░░░░░░
+  ░  ¯\_(ツ)_/¯      ░
+  ░  still building  ░
+  ░░░░░░░░░░░░░░░░░░░░
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ PORTFOLIO ═══ -->
+<section id="port-sec" class="fsec">
+  <div class="post-wrap">
+    <div class="bh">🗂️ <b>/portfolio/</b> — Projects <span class="postnum">No.0004</span> <span style="color:var(--cyan)">[3 ENTRIES FOUND]</span></div>
+    <div class="stitle">&gt; Featured Projects</div>
+    <div class="ssub">real roblox studio builds. scripted with actual code. not a larp.</div>
+    <div class="gt">these are my works anon</div>
+    <div class="gt">feel free to dm for similar projects</div>
+    <br/>
+    <div class="port-grid">
+      <div class="pcard">
+        <div class="p-header"><span class="p-icon">⚔️</span>
+          <div><h3>Battle Arena RPG</h3><span class="p-type">Game Experience</span></div>
+        </div>
+        <p class="p-desc">PvP arena with custom abilities, health bars & leaderboard. Round-based matchmaking + animated ability effects scripted in Luau.</p>
+        <div class="p-tags">
+          <span class="ptag">Roblox Luau</span><span class="ptag">Animation</span><span class="ptag">UI</span><span class="ptag">RemoteEvents</span>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="p-header"><span class="p-icon">🏙️</span>
+          <div><h3>City Roleplay Map</h3><span class="p-type">World Building</span></div>
+        </div>
+        <p class="p-desc">Open-world city with roads, interiors & day/night cycles. Interactive doors, vehicles and NPCs included.</p>
+        <div class="p-tags">
+          <span class="ptag">Building</span><span class="ptag">Terrain</span><span class="ptag">Lighting</span><span class="ptag">Luau</span>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="p-header"><span class="p-icon">🤖</span>
+          <div><h3>Discord + Roblox Bot</h3><span class="p-type">Automation</span></div>
+        </div>
+        <p class="p-desc">Python Discord bot that links with Roblox — verifies users, assigns roles and logs in-game activity via Roblox API.</p>
+        <div class="p-tags">
+          <span class="ptag">Python</span><span class="ptag">Discord.py</span><span class="ptag">Roblox API</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="serv-sec" class="fsec">
+  <div class="post-wrap">
+    <div class="bh">💰 <b>/pricing/</b> — Services <span class="postnum">No.0005</span> <span style="color:var(--yellow);animation:blink 2s step-end infinite;">[CLICK TO REVEAL $$$]</span></div>
+    <div class="stitle">&gt; Services & Pricing</div>
+    <div class="ssub">click any card to reveal the price. dm for custom quotes.</div>
+    <div class="gt">prices are fair anon</div>
+    <div class="gt">scope affects final price</div>
+    <div class="gt">no lowballers pls</div>
+    <br/>
+    <div class="ascii-box" style="font-size:0.6rem;margin-bottom:1rem;">
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+  ░  ( ͡° ͜ʖ ͡°)  "ur gonna pay for this"  ░
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+    </div>
+    <div class="service-grid">
+      <div class="scard" onclick="togglePrice(this)">
+        <div class="s-icon">🎞️</div>
+        <h3>Animation</h3>
+        <p class="desc">custom roblox animations scripted in studio.</p>
+        <div class="price-reveal">$10 / anim</div>
+        <div class="price-note">goes up by complexity</div>
+        <p class="click-hint">[click]</p>
+      </div>
+      <div class="scard" onclick="togglePrice(this)">
+        <div class="s-icon">🐍</div>
+        <h3>Python Script</h3>
+        <p class="desc">bots, automation and python tools.</p>
+        <div class="price-reveal">$20 / script</div>
+        <div class="price-note">depends on length</div>
+        <p class="click-hint">[click]</p>
+      </div>
+      <div class="scard" onclick="togglePrice(this)">
+        <div class="s-icon">⚙️</div>
+        <h3>C++ Dev</h3>
+        <p class="desc">system logic and performance code.</p>
+        <div class="price-reveal">$35 / script</div>
+        <div class="price-note">depends on complexity</div>
+        <p class="click-hint">[click]</p>
+      </div>
+      <div class="scard" onclick="togglePrice(this)">
+        <div class="s-icon">📜</div>
+        <h3>JavaScript</h3>
+        <p class="desc">web scripts and front-end logic.</p>
+        <div class="price-reveal">$25 / script</div>
+        <div class="price-note">depends on project size</div>
+        <p class="click-hint">[click]</p>
+      </div>
+      <div class="scard" onclick="togglePrice(this)">
+        <div class="s-icon">🟥</div>
+        <h3>Roblox Luau</h3>
+        <p class="desc">game mechanics, ui, events and scripts.</p>
+        <div class="price-reveal">$15+ / script</div>
+        <div class="price-note">starting price, varies</div>
+        <p class="click-hint">[click]</p>
+      </div>
+      <div class="scard" onclick="togglePrice(this)">
+        <div class="s-icon">🏗️</div>
+        <h3>Map Building</h3>
+        <p class="desc">roblox studio environment design.</p>
+        <div class="price-reveal">$20+ / map</div>
+        <div class="price-note">starting price, varies</div>
+        <p class="click-hint">[click]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact-sec" class="fsec">
+  <div class="post-wrap" style="text-align:center;">
+    <div class="bh" style="justify-content:center;">📬 <b>/contact/</b> — DM Me <span class="postnum">No.0006</span></div>
+    <div class="stitle" style="justify-content:center;display:flex;">&gt; Let's Work Together</div>
+    <div class="ssub" style="margin:0 auto 0.5rem;">got a roblox project? be a real one and reach out.</div>
+    <div class="gt" style="justify-content:center;display:flex;">dm for commissions and collabs</div>
+    <div class="gt" style="justify-content:center;display:flex;">not gonna bite (probably)</div>
+    <br/>
+    <div class="ascii-box" style="font-size:0.58rem;display:inline-block;text-align:left;">
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+  ░  (ง •̀_•́)ง  "contact me" ░
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+    </div>
+    <br/><br/>
+    <div class="contact-cards">
+      <a href="mailto:7daysofertdevsofwere67@gmail.com" class="ccard" target="_blank">
+        <span class="c-icon">📧</span>
+        7daysofertdevsofwere67@gmail.com
+      </a>
+      <a href="https://www.roblox.com/users/search?keyword=7daysofert" target="_blank" class="ccard">
+        <span class="c-icon">🟥</span>
+        7daysofert on Roblox
+      </a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <span>[7DaysOfErt@dev ~]$</span> © 2026 — tor://7daysofert.onion — <span>ALL RIGHTS RESERVED</span> — <span class="blink">█</span>
+</footer>
+
+<script>
+  // Scroll reveal + skill bars
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        e.target.querySelectorAll('.skill-fill').forEach(b => b.style.width = b.dataset.width);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fsec').forEach(s => io.observe(s));
+
+  // Price toggle
+  function togglePrice(card) {
+    const was = card.classList.contains('open');
+    document.querySelectorAll('.scard').forEach(c => c.classList.remove('open'));
+    if (!was) card.classList.add('open');
+  }
+
+  // Matrix rain particles
+  const chars = '01アイウエオカキクケコ7DAYSOFERT$#>_';
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 35; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = chars[Math.floor(Math.random() * chars.length)];
+    p.style.left   = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (8 + Math.random() * 14) + 's';
+    p.style.animationDelay    = (Math.random() * 12) + 's';
+    p.style.fontSize = (0.6 + Math.random() * 0.6) + 'rem';
+    container.appendChild(p);
+  }
+</script>
+</body>
+</html>
